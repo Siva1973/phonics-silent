@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Silent Letters – Complete Phonics</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef2f7;
+    padding:20px;
+}
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+.card{
+    background:#fff;
+    padding:15px;
+    margin:15px auto;
+    max-width:650px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.word{
+    font-size:28px;
+    font-weight:bold;
+}
+s{
+    color:red;
+}
+.category{
+    color:#0984e3;
+    font-weight:bold;
+}
+.pattern{
+    font-size:16px;
+    color:#6c5ce7;
+}
+.phonetic{
+    color:#555;
+}
+button{
+    padding:7px 14px;
+    font-size:16px;
+    background:#00b894;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#019875;
+}
+.nav{
+    text-align:center;
+    margin-top:20px;
+}
+.nav button{
+    background:#0984e3;
+    margin:5px;
+}
+.page{
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Silent Letters – Complete English Phonics</h1>
+
+<div id="content"></div>
+
+<div class="nav">
+    <button onclick="prevPage()">⬅ Previous</button>
+    <span class="page" id="pageInfo"></span>
+    <button onclick="nextPage()">Next ➡</button>
+</div>
+
+<script>
+const words = [
+ {w:"lam<s>b</s>", t:"lamb", c:"Silent B", p:"CVC", ph:"/læm/"},
+ {w:"de<s>b</s>t", t:"debt", c:"Silent B", p:"CVCC", ph:"/det/"},
+ {w:"k<s>n</s>ife", t:"knife", c:"Silent K", p:"CVC", ph:"/naɪf/"},
+ {w:"k<s>n</s>ow", t:"know", c:"Silent K", p:"CV", ph:"/nəʊ/"},
+ {w:"si<s>g</s>n", t:"sign", c:"Silent G", p:"CVCC", ph:"/saɪn/"},
+ {w:"w<s>r</s>ite", t:"write", c:"Silent W", p:"CVC", ph:"/raɪt/"},
+ {w:"lis<s>t</s>en", t:"listen", c:"Silent T", p:"CVCVC", ph:"/ˈlɪsən/"},
+ {w:"cas<s>t</s>le", t:"castle", c:"Silent T", p:"CVCCV", ph:"/ˈkɑːsəl/"},
+ {w:"wa<s>l</s>k", t:"walk", c:"Silent L", p:"CVC", ph:"/wɔːk/"},
+ {w:"ca<s>l</s>m", t:"calm", c:"Silent L", p:"CVCC", ph:"/kɑːm/"},
+ {w:"<s>h</s>our", t:"hour", c:"Silent H", p:"VVC", ph:"/aʊə/"},
+ {w:"<s>h</s>onest", t:"honest", c:"Silent H", p:"VCVC", ph:"/ˈɒnɪst/"},
+ {w:"<s>p</s>sychology", t:"psychology", c:"Silent P", p:"CCVCVC", ph:"/saɪˈkɒlədʒi/"},
+ {w:"is<s>l</s>and", t:"island", c:"Silent S", p:"VCVCC", ph:"/ˈaɪlənd/"},
+ {w:"autum<s>n</s>", t:"autumn", c:"Silent N", p:"VCVC", ph:"/ˈɔːtəm/"},
+ {w:"colum<s>n</s>", t:"column", c:"Silent N", p:"CVCVC", ph:"/ˈkɒləm/"}
+];
+
+let page = 0;
+const perPage = 4;
+
+function showPage(){
+    let start = page * perPage;
+    let end = start + perPage;
+    let html = "";
+    words.slice(start, end).forEach(x=>{
+        html += `
+        <div class="card">
+            <div class="word">${x.w}</div>
+            <div class="category">${x.c}</div>
+            <div class="pattern">Pattern: ${x.p}</div>
+            <div class="phonetic">${x.ph}</div>
+            <button onclick="speak('${x.t}')">🔊 Play</button>
+        </div>`;
+    });
+    document.getElementById("content").innerHTML = html;
+    document.getElementById("pageInfo").innerText =
+      "Page " + (page+1) + " of " + Math.ceil(words.length/perPage);
+}
+
+function speak(text){
+    let u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-IN";
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+}
+
+function nextPage(){
+    if((page+1)*perPage < words.length){ page++; showPage(); }
+}
+function prevPage(){
+    if(page > 0){ page--; showPage(); }
+}
+
+showPage();
+</script>
+
+</body>
+</html>
